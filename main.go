@@ -70,7 +70,7 @@ func main() {
 		os.Exit(0)
 	}
 	if *logfile != "-" {
-		f, err := os.Create(*logfile)
+		f, err := os.OpenFile(*logfile, os.O_WRONLY|os.O_CREATE|os.O_TRUNC, 0600)
 		if err != nil {
 			panic(err)
 		}
@@ -125,12 +125,18 @@ func main() {
 		f.WriteString("MTU: " + strings.TrimSpace(r) + "\n")
 		r = ""
 
-		cfgf, err := os.Create(*cfile)
+		cfgf, err := os.OpenFile(*cfile, os.O_WRONLY|os.O_CREATE|os.O_EXCL, 0600)
 		if err != nil {
 			panic(err)
 		}
-		cfgf.Write(f.Bytes())
-		cfgf.Close()
+		_, writeErr := cfgf.Write(f.Bytes())
+		closeErr := cfgf.Close()
+		if writeErr != nil {
+			panic(writeErr)
+		}
+		if closeErr != nil {
+			panic(closeErr)
+		}
 	}
 	c := config.Parse(*cfile)
 	if c.IP == "" {

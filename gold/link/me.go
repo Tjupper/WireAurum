@@ -2,7 +2,6 @@ package link
 
 import (
 	"encoding/binary"
-	"encoding/hex"
 	"io"
 	"net"
 	"strconv"
@@ -143,9 +142,6 @@ func NewMe(cfg *MyConfig) (m Me) {
 	} else {
 		m.ttl = cfg.MaxTTL
 	}
-	var buf [8]byte
-	binary.BigEndian.PutUint64(buf[:], m.mask)
-	logrus.Infoln("[me] xor mask", hex.EncodeToString(buf[:]))
 	m.recving = ttl.NewCache[uint16, head.PacketBytes](time.Second * 10)
 	m.recved = ttl.NewCache[uint64, struct{}](time.Minute)
 	return

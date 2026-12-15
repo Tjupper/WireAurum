@@ -1,16 +1,23 @@
 <div align="center">
   <a href="https://crypko.ai/crypko/G39ZPfer7g6rz/">
-    <img src=".github/Maria.png" width = "400" alt="WireGold-Maria">
+    <img src=".github/Maria.png" width = "400" alt="Maria">
   </a><br>
-  <h1>WireGold</h1>
-  Wire Golang Guard = WireGold<br><br>
+  <h1>WireAurum</h1>
 
   [English](README.md) | 中文
 </div>
 
+[概述](#概述) · [与 WireGold 的区别](#与-wiregold-的区别) · [使用方法](#使用方法) · [配置文件示例](#配置文件示例) · [本地基准测试](#本地基准测试)
+
 ## 概述
 
-WireGold 是一个纯 Go 实现的第 3 层 VPN，灵感来自 WireGuard。
+WireAurum 是 [fumiama/WireGold](https://github.com/fumiama/WireGold) 的分支。WireGold 是一个受 WireGuard 启发、用 Go 编写的三层 VPN。WireAurum 沿用原有的协议和配置文件格式。
+
+### 与 WireGold 的区别
+
+- 在 Unix 系统上，新建的配置文件和日志文件仅允许所有者访问（权限为 `0600` 或更严格）。已有文件的权限保持不变。
+- 如果在交互式配置过程中有其他程序创建了同名配置文件，WireAurum 会拒绝覆盖该文件。
+- 启动日志不再显示异或掩码的值。
 
 ### 主要特性
 
