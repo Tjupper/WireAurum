@@ -1,16 +1,23 @@
 <div align="center">
   <a href="https://crypko.ai/crypko/G39ZPfer7g6rz/">
-    <img src=".github/Maria.png" width = "400" alt="WireGold-Maria">
+    <img src=".github/Maria.png" width = "400" alt="Maria">
   </a><br>
-  <h1>WireGold</h1>
-  Wire Golang Guard = WireGold<br><br>
+  <h1>WireAurum</h1>
 
   English | [中文](README_ZH.md)
 </div>
 
+[Overview](#overview) · [Changes from WireGold](#changes-from-wiregold) · [Usage](#usage) · [Configuration](#configuration) · [Benchmarks](#benchmark-localhost)
+
 ## Overview
 
-WireGold is a pure Go Layer 3 VPN inspired by WireGuard.
+WireAurum is a fork of [fumiama/WireGold](https://github.com/fumiama/WireGold), a Layer 3 VPN written in Go and inspired by WireGuard. It uses the same protocol and configuration format as WireGold.
+
+### Changes from WireGold
+
+- On Unix, WireAurum creates new configuration and log files with owner-only permissions (`0600` or stricter). Existing file permissions stay unchanged.
+- The interactive setup refuses to overwrite a configuration file created while setup is running.
+- Startup logs no longer include the XOR mask value.
 
 ### Features
 
